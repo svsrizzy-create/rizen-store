@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070912">
+<meta name="description" content="TOPEDIA-ID Digital Store - VPS, Hosting Bot WhatsApp, Gmail & Email, ADP.">
+<title>TOPEDIA-ID — Digital Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070912;--panel:#101422;--panel2:#141a2b;--line:rgba(255,255,255,.09);
+  --text:#f5f6ff;--muted:#929bb0;--purple:#9a82ff;--blue:#6e9bff;
+  --green:#51d6a5;--pink:#d18aff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1120px,91%);margin:auto}
+#stars{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:.6}
+.ambient{position:fixed;z-index:-2;pointer-events:none;border-radius:50%;filter:blur(100px);opacity:.16}
+.ambient.one{width:420px;height:420px;background:#6848ff;top:-220px;left:-150px}
+.ambient.two{width:390px;height:390px;background:#2568ce;right:-190px;top:45%}
+header.site-header{position:sticky;top:0;z-index:100;background:rgba(7,9,18,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk",sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px}
+.brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#a28cff,#527bfa);box-shadow:0 5px 24px #7865ff55;color:white}
+.brand span{color:#b4a4ff}
+.nav-links{display:flex;align-items:center;gap:25px;color:#b1b9cb;font-size:12px}
+.nav-links a{transition:.2s}.nav-links a:hover{color:white}
+.nav-cta{padding:11px 16px;background:#f3f2ff;color:#10111a;border-radius:9px;font-size:11px;font-weight:800;transition:.2s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 7px 24px #fff2}
+.hero{min-height:620px;display:grid;place-items:center;text-align:center;position:relative;padding:100px 0 75px;overflow:hidden}
+.hero-inner{position:relative;z-index:2;max-width:850px}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#ffffff08;border-radius:30px;padding:8px 13px;color:#c3c9d9;font-size:10px;letter-spacing:1.4px;margin-bottom:27px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.7s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.72)}}
+.brand-stage{position:relative;display:inline-block;padding:12px 26px 18px;margin-bottom:7px}
+.brand-stage:before{content:"";position:absolute;inset:-35px -65px;background:radial-gradient(ellipse,#6550e733 0%,#392e8a16 36%,transparent 70%);filter:blur(13px);z-index:-2}
+.blackhole{position:absolute;z-index:-1;width:180px;height:180px;left:50%;top:50%;transform:translate(-50%,-52%);border-radius:50%;background:radial-gradient(ellipse at center,#05050b 0 24%,#1b1439 29%,#8262ff 34%,#29205c 39%,#090b18 52%,transparent 69%);filter:drop-shadow(0 0 18px #8065ff88);animation:holeFloat 5s ease-in-out infinite}
+.blackhole:before,.blackhole:after{content:"";position:absolute;inset:17px -28px;border:2px solid transparent;border-top-color:#b7a4ff;border-bottom-color:#6c8cff;border-radius:50%;transform:rotate(-18deg);filter:blur(1px);animation:orbit 5s linear infinite}
+.blackhole:after{inset:29px -39px;border-top-color:#6e9bff;border-bottom-color:#bd8cff;transform:rotate(28deg);animation-duration:7s}
+@keyframes orbit{to{transform:rotate(342deg)}}
+@keyframes holeFloat{50%{transform:translate(-50%,-56%) scale(1.05)}}
+.hero h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(43px,8vw,82px);line-height:1.02;letter-spacing:-4px;font-weight:700;text-shadow:0 5px 35px #000}
+.hero h1 .topedia{background:linear-gradient(100deg,#fff 8%,#c6b9ff 45%,#83aaff 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.type-line{height:31px;margin-top:12px;color:#b7a8ff;font-family:"Space Grotesk",sans-serif;font-size:clamp(14px,2.5vw,19px);font-weight:600;letter-spacing:3px}
+.cursor{display:inline-block;width:2px;height:18px;background:#b7a8ff;vertical-align:-3px;margin-left:4px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-copy{max-width:590px;margin:22px auto 28px;color:var(--muted);font-size:14px;line-height:1.9}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:10px;font-size:12px;font-weight:800;transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-main{background:linear-gradient(115deg,#9b82ff,#5e8eff);color:white;box-shadow:0 9px 28px #7865ff35}
+.btn-ghost{border:1px solid var(--line);background:#ffffff07;color:#e5e8f3}
+.stats{max-width:660px;margin:58px auto 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:15px;background:#ffffff05;backdrop-filter:blur(10px);padding:20px 8px}
+.stat{text-align:center;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat strong{font-family:"Space Grotesk";font-size:23px}.stat p{font-size:10px;color:var(--muted);margin-top:5px}
+section{padding:68px 0}
+.section-head{margin-bottom:29px}
+.eyebrow{font-size:10px;color:#b4a4ff;letter-spacing:2.2px;font-weight:800;margin-bottom:11px}
+.section-head h2{font-family:"Space Grotesk";font-size:clamp(25px,4vw,34px);letter-spacing:-1px}
+.section-head p{font-size:13px;color:var(--muted);line-height:1.8;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;overflow:hidden;padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#141a2a,#0d111d);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:after{content:"";position:absolute;width:150px;height:150px;right:-100px;top:-100px;border-radius:50%;background:#8d79ff;filter:blur(75px);opacity:.12;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:#9a82ff66;box-shadow:0 15px 40px #0005}
+.tag{display:inline-block;padding:6px 9px;border-radius:6px;background:#9a82ff18;color:#c2b6ff;font-size:9px;font-weight:800;letter-spacing:.7px;margin-bottom:14px}
+.card h3{font-family:"Space Grotesk";font-size:19px;margin-bottom:7px}
+.desc{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.price-list{display:grid;gap:8px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 10px;background:#ffffff06;border:1px solid #ffffff08;border-radius:8px;font-size:11px}
+.price-row span{color:#b7bfd0}.price-row strong{font-size:12px;white-space:nowrap}
+.guarantee{margin:15px 0;padding:9px 10px;border-radius:7px;background:#51d6a510;color:var(--green);font-size:10px}
+.order{display:block;text-align:center;margin-top:13px;padding:11px;border:1px solid #9a82ff55;background:#9a82ff14;color:#c9beff;border-radius:8px;font-size:10px;font-weight:800;transition:.2s}
+.order:hover{background:#927bff;color:#fff}
+.note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:18px}
+.note b{color:#dce1ef}
+.host-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.host-card{border:1px solid var(--line);background:linear-gradient(135deg,#131a29,#0d121e);padding:18px;border-radius:12px;transition:.25s}
+.host-card:hover{border-color:#8e7cff66;transform:translateY(-3px)}
+.host-top,.host-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.host-top{margin-bottom:15px}.host-top strong{font-size:12px}
+.host-top span{font-size:9px;color:#b8aaff;background:#9a82ff18;padding:6px 8px;border-radius:6px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.spec{background:#ffffff07;padding:10px 5px;border-radius:7px;text-align:center}
+.spec small{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}.spec strong{font-size:12px}
+.host-price{font-family:"Space Grotesk";font-size:19px;font-weight:700}.host-price small{font:10px "DM Sans";color:var(--muted)}
+.host-bottom a{font-size:10px;font-weight:800;color:#b9aaff}
+.email-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.email-card{border:1px solid #9a82ff55;border-radius:16px;padding:26px;background:radial-gradient(ellipse at 100% 0%,#765de52a,transparent 60%),linear-gradient(145deg,#151b2d,#0d111d)}
+.email-card h3{font:700 23px "Space Grotesk";margin-bottom:9px}
+.email-card p{font-size:12px;color:var(--muted);line-height:1.8}
+.email-price{font:700 37px "Space Grotesk";margin:23px 0 4px}
+.email-price small{font:11px "DM Sans";color:var(--muted)}
+.email-points{display:grid;gap:11px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#ffffff04}
+.email-points h4{font:600 15px "Space Grotesk";margin-bottom:3px}
+.email-points div{font-size:11px;color:#bac3d5;line-height:1.6}
+.tick{color:var(--green);font-weight:800;margin-right:7px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.benefit{border:1px solid var(--line);background:#ffffff05;border-radius:9px;padding:14px;font-size:11px;color:#c5ccda;line-height:1.6}
+.adp{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:27px;border:1px solid #9a82ff55;border-radius:17px;background:radial-gradient(ellipse at 0 0,#6955c42a,transparent 55%),#111625}
+.adp h3{font:700 25px "Space Grotesk";margin-bottom:9px}.adp p{font-size:12px;color:var(--muted);line-height:1.8}
+.adp-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.adp-prices div{padding:12px 7px;text-align:center;border-radius:9px;background:#ffffff08}
+.adp-prices small{font-size:9px;color:var(--muted)}.adp-prices strong{display:block;font:700 17px "Space Grotesk";margin-top:6px}
+.feature-list{display:grid;gap:10px;margin:17px 0 22px}
+.feature{font-size:11px;color:#c4ccda;line-height:1.6}.rules{display:grid;gap:8px}
+.rule{padding:10px;background:#ffffff06;border-radius:7px;font-size:10px;color:#c4ccda;line-height:1.6}
+.rule b{color:#ffaaaa;margin-right:5px}
+.cta{padding:48px 22px;text-align:center;border:1px solid var(--line);border-radius:17px;background:radial-gradient(ellipse at top,#6955c42b,transparent 68%),#111625}
+.cta h2{font:700 29px "Space Grotesk";margin-bottom:10px}.cta p{max-width:510px;margin:0 auto 23px;color:var(--muted);font-size:12px;line-height:1.8}
+footer{margin-top:65px;padding:27px 0;border-top:1px solid var(--line)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer p{font-size:10px;color:var(--muted)}footer a{font-size:11px;color:#b9aaff}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){.nav-links{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.adp{grid-template-columns:1fr}.benefits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero{min-height:570px;padding:80px 0 55px}.hero h1{letter-spacing:-2.5px}.blackhole{width:145px;height:145px}.stats{margin-top:43px}.stat strong{font-size:18px}.stat p{font-size:9px}.grid,.host-grid,.email-feature{grid-template-columns:1fr}.benefits{grid-template-columns:1fr}.container{width:91%}.section-head h2{font-size:27px}.adp-prices strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-wa{padding:11px 14px;border:1px solid #38c99555;background:#38c99512;color:#77e5bc;border-radius:9px;font-size:10px;font-weight:800;transition:.2s}
+.nav-wa:hover{background:#28b982;color:#06130e;transform:translateY(-2px)}
+.nav-cta{white-space:nowrap}
+.brand-mark{position:relative;overflow:hidden}
+.brand-mark:after{content:"";position:absolute;inset:-60%;background:linear-gradient(110deg,transparent 35%,#ffffff88 50%,transparent 65%);transform:translateX(-100%);animation:logoShine 5s ease-in-out infinite}
+@keyframes logoShine{0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.hero:before{content:"";position:absolute;width:min(760px,95vw);height:360px;left:50%;top:12%;transform:translateX(-50%);background:radial-gradient(ellipse,#7b65ff18,transparent 68%);filter:blur(28px);pointer-events:none}
+.card,.host-card,.email-card,.email-points,.adp{box-shadow:0 14px 45px #00000018}
+.card:hover,.host-card:hover{box-shadow:0 18px 48px #00000055,0 0 28px #8974ff12}
+.contact-number{margin:16px 0 0!important;font-size:11px!important;color:#aeb8ca!important}
+.footer-contact{display:flex;gap:16px;flex-wrap:wrap}
+.floating-wa{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;align-items:center;gap:9px;padding:11px 15px;border-radius:999px;background:linear-gradient(120deg,#20bd82,#39d6a0);color:#04150e;box-shadow:0 8px 30px #22c88a55;font-size:11px;font-weight:800;transition:.25s}
+.floating-wa:hover{transform:translateY(-4px);box-shadow:0 12px 35px #22c88a88}
+.wa-icon{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid #073d2a;border-radius:50%;font-size:15px}
+@media(max-width:560px){
+ .nav{height:66px}.nav-actions{gap:6px}.nav-wa,.nav-cta{padding:10px 9px;font-size:9px}
+ .floating-wa{right:13px;bottom:13px;padding:10px 13px}
+ .footer-contact{gap:10px}
+}
+
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="ambient one"></div><div class="ambient two"></div>
+
+<header class="site-header">
+ <div class="container nav">
+  <a class="brand" href="#"><span class="brand-mark">T</span><span>TOPEDIA<span>-ID</span></span></a>
+  <div class="nav-links">
+   <a href="#vps">VPS</a><a href="#hosting">Hosting Bot</a><a href="#email">Gmail & Email</a><a href="#adp">ADP</a>
+  </div>
+  <div class="nav-actions">
+   <a class="nav-wa" href="https://wa.me/6283133264377" target="_blank" rel="noopener">WHATSAPP ↗</a>
+   <a class="nav-cta" href="https://t.me/tokitotop1" target="_blank" rel="noopener">TELEGRAM ↗</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="container hero-inner">
+  <div class="hero-kicker"><span class="live-dot"></span> DIGITAL STORE <span>•</span> VPS · HOSTING · EMAIL</div>
+  <div class="brand-stage">
+   <div class="blackhole" aria-hidden="true"></div>
+   <h1><span class="topedia">TOPEDIA</span><span style="color:#a99aff">-ID</span></h1>
+  </div>
+  <div class="type-line"><span id="typed"></span><span class="cursor"></span></div>
+  <p class="hero-copy">Solusi kebutuhan digital dalam satu tempat. Pilih layanan VPS, Hosting Bot WhatsApp, Gmail & Email, serta ADP dengan informasi produk yang jelas dan proses pemesanan melalui admin.</p>
+  <div class="actions">
+   <a class="btn btn-main" href="#products">EXPLORE PRODUCTS ↗</a>
+   <a class="btn btn-ghost" href="https://wa.me/6283133264377" target="_blank" rel="noopener">WHATSAPP ADMIN ↗</a>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>24/7</strong><p>Online Service*</p></div>
+   <div class="stat"><strong>SG</strong><p>Server Region*</p></div>
+   <div class="stat"><strong>4+</strong><p>Product Categories</p></div>
+  </div>
+ </div>
+</section>
+
+<div class="container" id="products">
+<section id="vps" class="reveal">
+ <div class="section-head"><div class="eyebrow">01 / CLOUD SERVER</div><h2>VPS & RDP Services</h2><p>Pilih spesifikasi server sesuai kebutuhan project Anda.</p></div>
+ <div class="grid">
+  <article class="card"><span class="tag">ENTRY LEVEL</span><h3>VPS Low</h3><p class="desc">Pilihan ekonomis untuk kebutuhan server ringan.</p>
+   <div class="price-list">
+    <div class="price-row"><span>2GB RAM / 2 Core</span><strong>Rp6K</strong></div><div class="price-row"><span>4GB RAM / 2 Core</span><strong>Rp7K</strong></div><div class="price-row"><span>8GB RAM / 4 Core</span><strong>Rp7K</strong></div><div class="price-row"><span>16GB RAM / 2 Core</span><strong>Rp8K</strong></div>
+   </div><div class="guarantee">Garansi: Tidak tersedia</div><a class="order" href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER VPS LOW ↗</a>
+  </article>
+  <article class="card"><span class="tag">POPULAR CHOICE</span><h3>VPS Medium</h3><p class="desc">Untuk project dan kebutuhan server menengah.</p>
+   <div class="price-list">
+    <div class="price-row"><span>2GB RAM / 2 Core</span><strong>Rp17K</strong></div><div class="price-row"><span>4GB RAM / 2 Core</span><strong>Rp19K</strong></div><div class="price-row"><span>8GB RAM / 4 Core</span><strong>Rp22K</strong></div><div class="price-row"><span>16GB RAM / 2 Core</span><strong>Rp27K</strong></div>
+   </div><div class="guarantee">Garansi Replace 2x</div><a class="order" href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER VPS MEDIUM ↗</a>
+  </article>
+  <article class="card"><span class="tag">HIGH PERFORMANCE</span><h3>VPS High</h3><p class="desc">Pilihan spesifikasi untuk kebutuhan lebih tinggi.</p>
+   <div class="price-list">
+    <div class="price-row"><span>2GB RAM / 2 Core</span><strong>Rp22K</strong></div><div class="price-row"><span>4GB RAM / 2 Core</span><strong>Rp27K</strong></div><div class="price-row"><span>8GB RAM / 4 Core</span><strong>Rp32K</strong></div><div class="price-row"><span>16GB RAM / 2 Core</span><strong>Rp37K</strong></div>
+   </div><div class="guarantee">Garansi Replace 3x</div><a class="order" href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER VPS HIGH ↗</a>
+  </article>
+ </div>
+ <p class="note"><b>Supported OS:</b> Ubuntu, Debian, CentOS, AlmaLinux, Rocky Linux, Fedora, Arch Linux, Kali Linux, dan Alpine.</p>
+</section>
+
+<section id="hosting" class="reveal">
+ <div class="section-head"><div class="eyebrow">02 / WHATSAPP AUTOMATION</div><h2>Hosting Bot WhatsApp</h2><p>Panel hosting untuk menjalankan bot WhatsApp dengan beberapa pilihan resource.</p></div>
+ <div class="host-grid">
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 1GB</strong><span>STARTER</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>1GB</strong></div><div class="spec"><small>CPU</small><strong>100%</strong></div><div class="spec"><small>DISK</small><strong>5GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp1.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 2GB</strong><span>BASIC</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>2GB</strong></div><div class="spec"><small>CPU</small><strong>110%</strong></div><div class="spec"><small>DISK</small><strong>10GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp2.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 3GB</strong><span>STANDARD</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>3GB</strong></div><div class="spec"><small>CPU</small><strong>150%</strong></div><div class="spec"><small>DISK</small><strong>15GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp3.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 4GB</strong><span>STANDARD</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>4GB</strong></div><div class="spec"><small>CPU</small><strong>200%</strong></div><div class="spec"><small>DISK</small><strong>20GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp4.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 5GB</strong><span>ADVANCED</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>5GB</strong></div><div class="spec"><small>CPU</small><strong>210%</strong></div><div class="spec"><small>DISK</small><strong>25GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp5.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 6GB</strong><span>ADVANCED</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>6GB</strong></div><div class="spec"><small>CPU</small><strong>250%</strong></div><div class="spec"><small>DISK</small><strong>30GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp6.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 7GB</strong><span>PRO</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>7GB</strong></div><div class="spec"><small>CPU</small><strong>300%</strong></div><div class="spec"><small>DISK</small><strong>35GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp7.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 8GB</strong><span>PRO</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>8GB</strong></div><div class="spec"><small>CPU</small><strong>310%</strong></div><div class="spec"><small>DISK</small><strong>40GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp8.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING 9GB</strong><span>PRO</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>9GB</strong></div><div class="spec"><small>CPU</small><strong>350%</strong></div><div class="spec"><small>DISK</small><strong>45GB</strong></div></div><div class="host-bottom"><div class="host-price">Rp9.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+  <article class="host-card"><div class="host-top"><strong>BOT HOSTING UNLIMITED</strong><span>UNLIMITED</span></div><div class="specs"><div class="spec"><small>RAM</small><strong>∞</strong></div><div class="spec"><small>CPU</small><strong>∞</strong></div><div class="spec"><small>DISK</small><strong>∞</strong></div></div><div class="host-bottom"><div class="host-price">Rp10.000 <small>/ paket</small></div><a href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER ↗</a></div></article>
+ </div>
+ <p class="note"><b>Informasi hosting:</b><br>• Fresh panel, region Singapore sesuai ketersediaan.<br>• Dapat digunakan untuk menjalankan bot WhatsApp.<br>• Bisa request bantuan pemasangan script.<br>• Online 24/7 sesuai kondisi server.<br>• Masa aktif 15/30 hari dan dapat diperpanjang.<br>• Resource lebih besar dapat membantu menjalankan bot dengan lebih lancar.</p>
+</section>
+
+<section id="email" class="reveal">
+ <div class="section-head"><div class="eyebrow">03 / MAIL SERVICES</div><h2>Gmail & Email</h2><p>Layanan email untuk kebutuhan akun dan penggunaan digital. Detail jenis email dikonfirmasi sebelum order.</p></div>
+ <div class="email-feature">
+  <article class="email-card">
+   <span class="tag">EMAIL SERVICE</span>
+   <h3>Gmail & Email</h3>
+   <p>Pilih jumlah email yang dibutuhkan. Hubungi admin untuk memastikan jenis, ketersediaan, dan ketentuan produk sebelum pembayaran.</p>
+   <div class="email-price">Rp1.500 <small>/ email</small></div>
+   <a class="btn btn-main" href="https://t.me/tokitotop1" target="_blank" rel="noopener">ORDER EMAIL ↗</a>
+  </article>
+  <div class="email-points">
+   <h4>Informasi Pemesanan</h4>
+   <div><span class="tick">✓</span>Harga per email: Rp1.500</div>
+   <div><span class="tick">✓</span>Jumlah pesanan dapat dikonsultasikan ke admin.</div>
+   <div><span class="tick">✓</span>Konfirmasi jenis email dan detail produk sebelum transaksi.</div>
+   <div><span class="tick">✓</span>Gunakan email secara legal dan sesuai ketentuan penyedia layanan.</div>
+   <div style="color:var(--muted);font-size:10px;margin-top:4px">Catatan: jangan gunakan email untuk spam, penipuan, atau mengambil alih akun orang lain.</div>
+  </div>
+ </div>
+</section>
+
+<section id="bonus" class="reveal">
+ <div class="section-head"><div class="eyebrow">04 / CUSTOMER BENEFITS</div><h2>Bonus Pembelian VPS</h2><p>Benefit tambahan yang ditawarkan untuk pembelian VPS.</p></div>
+ <div class="benefits">
+  <div class="benefit"><span class="tick">✓</span> Free install Panel & Wings</div>
+  <div class="benefit"><span class="tick">✓</span> Free request domain</div>
+  <div class="benefit"><span class="tick">✓</span> Free request OS & versi</div>
+  <div class="benefit"><span class="tick">✓</span> Dibantu memahami penggunaan VPS</div>
+  <div class="benefit"><span class="tick">✓</span> Free full pengajaran</div>
+  <div class="benefit"><span class="tick">✓</span> Bantuan setup sesuai kebutuhan</div>
+ </div>
+</section>
+
+<section id="adp" class="reveal">
+ <div class="section-head"><div class="eyebrow">05 / ADMIN PANEL</div><h2>ADP Services</h2><p>Admin Panel untuk kebutuhan pengelolaan dan pembuatan panel.</p></div>
+ <div class="adp">
+  <div>
+   <span class="tag">SINGAPORE REGION</span><h3>ADP Services</h3>
+   <p>Untuk mengelola dan membuat panel sesuai kebutuhan. Cocok untuk pengguna yang memahami sistem panel atau ingin belajar pengelolaannya.</p>
+   <div class="adp-prices">
+    <div><small>ADP</small><strong>Rp15K</strong></div><div><small>OWNER</small><strong>Rp25K</strong></div><div><small>PEMILIK</small><strong>Rp35K</strong></div>
+   </div>
+   <a class="btn btn-main" style="margin-top:20px" href="https://t.me/tokitotop1" target="_blank" rel="noopener">CONTACT FOR ADP ↗</a>
+  </div>
+  <div>
+   <h3 style="font-size:17px">Keuntungan ADP</h3>
+   <div class="feature-list">
+    <div class="feature"><span class="tick">✓</span>Membuat panel sesuai kebutuhan.</div>
+    <div class="feature"><span class="tick">✓</span>Dapat digunakan untuk usaha panel.</div>
+    <div class="feature"><span class="tick">✓</span>Membantu mengelola reseller panel.</div>
+    <div class="feature"><span class="tick">✓</span>Bantuan belajar create panel.</div>
+   </div>
+   <h3 style="font-size:15px;margin:20px 0 10px">Rules ADP</h3>
+   <div class="rules">
+    <div class="rule"><b>01.</b> Dilarang menjual kembali ADP.</div>
+    <div class="rule"><b>02.</b> Dilarang menggunakan script untuk serangan atau penyalahgunaan.</div>
+    <div class="rule"><b>03.</b> Dilarang mengambil script milik orang lain.</div>
+    <div class="rule"><b>04.</b> Dilarang memberikan panel gratis.</div>
+    <div class="rule"><b>05.</b> Gunakan ADP secara bertanggung jawab.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="cta">
+  <div class="eyebrow">LET'S GET STARTED</div>
+  <h2>Need Something Digital?</h2>
+  <p>Hubungi admin TOPEDIA-ID untuk cek stok, konsultasi produk, dan informasi pemesanan.</p>
+  <div class="actions">
+   <a class="btn btn-main" href="https://wa.me/6283133264377" target="_blank" rel="noopener">CHAT WHATSAPP ↗</a>
+   <a class="btn btn-ghost" href="https://t.me/tokitotop1" target="_blank" rel="noopener">TELEGRAM ↗</a>
+  </div>
+  <p class="contact-number">WhatsApp: +62 831-3326-4377</p>
+ </div>
+</section>
+</div>
+</main>
+
+<a class="floating-wa" href="https://wa.me/6283133264377" target="_blank" rel="noopener" aria-label="Chat WhatsApp TOPEDIA-ID">
+ <span class="wa-icon">✆</span><span class="wa-label">Chat WhatsApp</span>
+</a>
+
+<footer>
+ <div class="container footer-inner">
+  <a class="brand" href="#"><span class="brand-mark">T</span><span>TOPEDIA<span>-ID</span></span></a>
+  <p>© 2026 TOPEDIA-ID. All Rights Reserved.</p>
+  <div class="footer-contact">
+   <a href="https://wa.me/6283133264377" target="_blank" rel="noopener">WhatsApp +62 831-3326-4377 ↗</a>
+   <a href="https://t.me/tokitotop1" target="_blank" rel="noopener">Telegram ↗</a>
+  </div>
+ </div>
+</footer>
+
+<script>
+// Efek mengetik dan menghapus berulang pada teks hero.
+const words = ["DIGITAL STORE","HOSTING SERVICES","VPS & CLOUD SERVER","GMAIL & EMAIL"];
+const typed = document.getElementById("typed");
+let wordIndex = 0, charIndex = 0, deleting = false;
+function typeLoop(){
+  const word = words[wordIndex];
+  typed.textContent = word.slice(0, charIndex);
+  if(!deleting && charIndex < word.length){
+    charIndex++;
+    setTimeout(typeLoop, 105);
+  }else if(!deleting && charIndex === word.length){
+    deleting = true;
+    setTimeout(typeLoop, 1250);
+  }else if(deleting && charIndex > 0){
+    charIndex--;
+    setTimeout(typeLoop, 48);
+  }else{
+    deleting = false;
+    wordIndex = (wordIndex + 1) % words.length;
+    setTimeout(typeLoop, 300);
+  }
+}
+typeLoop();
+
+// Bintang bergerak ringan di latar belakang.
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [], w = 0, h = 0, dpr = 1;
+function resizeStars(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = window.innerWidth; h = window.innerHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  canvas.style.width = w + "px"; canvas.style.height = h + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  stars = Array.from({length: Math.min(115, Math.floor(w*h/8500))}, () => ({
+    x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.25+.25,
+    speed:Math.random()*.18+.035, alpha:Math.random()*.55+.15
+  }));
+}
+function drawStars(){
+  ctx.clearRect(0,0,w,h);
+  for(const s of stars){
+    s.y += s.speed;
+    if(s.y > h+3){s.y=-3;s.x=Math.random()*w;}
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(205,211,255,${s.alpha})`;ctx.fill();
+  }
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener("resize",resizeStars,{passive:true});
+resizeStars();drawStars();
+
+// Animasi elemen saat masuk ke layar.
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
